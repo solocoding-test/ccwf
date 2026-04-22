@@ -28,12 +28,13 @@ const arrayOperationLabels: Record<string, string> = {
 
 export function TransformNode({ data, ...props }: NodeProps) {
   const config = data.config as TransformNodeConfig;
+  const label = typeof data.label === 'string' ? data.label : 'Transform';
 
   return (
     <BaseNode
       {...props}
       icon={<ArrowRightLeft className="w-5 h-5" />}
-      label={data.label || 'Transform'}
+      label={label}
       hasInput={true}
       hasOutput={true}
       inputPortType="any"

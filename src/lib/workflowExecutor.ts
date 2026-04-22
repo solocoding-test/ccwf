@@ -74,7 +74,12 @@ export function topologicalSort(
   });
 
   const levels: string[][] = [];
-  const queue = [...nodeIds].filter(id => inDegree.get(id) === 0);
+  const queue: string[] = [];
+  nodeIds.forEach(id => {
+    if (inDegree.get(id) === 0) {
+      queue.push(id);
+    }
+  });
 
   while (queue.length > 0) {
     const level: string[] = [];

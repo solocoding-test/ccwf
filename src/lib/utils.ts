@@ -23,11 +23,15 @@ export function interpolateTemplate(template: string, context: Record<string, un
 
 export function extractJsonPath(json: unknown, path: string): unknown {
   try {
-    const result = JSONPath({ path, json });
+    const jsonObj = json as string | number | boolean | object | any[] | null;
+    const result = JSONPath({ path, json: jsonObj });
     if (Array.isArray(result) && result.length === 1) {
       return result[0];
     }
-    return result.length > 0 ? result : undefined;
+    if (Array.isArray(result) && result.length > 0) {
+      return result;
+    }
+    return undefined;
   } catch (error) {
     console.error('JSONPath extraction error:', error);
     return undefined;

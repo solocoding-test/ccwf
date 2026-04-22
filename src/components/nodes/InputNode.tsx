@@ -16,12 +16,13 @@ const inputTypeIcons: Record<InputType, React.ReactNode> = {
 export function InputNode({ data, ...props }: NodeProps) {
   const config = data.config as InputNodeConfig;
   const paramCount = config.parameters?.length || 0;
+  const label = typeof data.label === 'string' ? data.label : 'Input';
 
   return (
     <BaseNode
       {...props}
       icon={<ArrowRightToLine className="w-5 h-5" />}
-      label={data.label || 'Input'}
+      label={label}
       hasInput={false}
       hasOutput={true}
       outputPortType="any"

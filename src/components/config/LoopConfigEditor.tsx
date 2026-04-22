@@ -70,7 +70,7 @@ export function LoopConfigEditor({ data, onChange }: LoopConfigEditorProps) {
             value={config.exitCondition || ''}
             onChange={(e) => updateConfig({ exitCondition: e.target.value })}
             className="w-full px-3 py-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent font-mono"
-            placeholder="{{iteration.index}} > 10"
+placeholder="{'{iteration.index}'} > 10"
           />
           <p className="text-xs text-gray-500 mt-1">
             Loop exits when this condition is true.
@@ -83,8 +83,8 @@ export function LoopConfigEditor({ data, onChange }: LoopConfigEditorProps) {
           <strong>Available variables inside loop:</strong>
         </p>
         <ul className="text-xs text-blue-600 mt-1 space-y-1">
-          <li>• <code className="bg-blue-100 px-1 rounded">{{iteration.index}}</code> - Current iteration number (starts at 0</li>
-          <li>• <code className="bg-blue-100 px-1 rounded">{{iteration.prevOutput}}</code> - Output from previous iteration</li>
+          <li>• <code className="bg-blue-100 px-1 rounded">{'{iteration.index}'}</code> - Current iteration number (starts at 0)</li>
+          <li>• <code className="bg-blue-100 px-1 rounded">{'{iteration.prevOutput}'}</code> - Output from previous iteration</li>
         </ul>
       </div>
     </div>

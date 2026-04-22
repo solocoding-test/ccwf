@@ -33,7 +33,7 @@ import { RunHistoryModal } from '@/components/RunHistoryModal';
 import { useWorkflowStore } from '@/stores/workflowStore';
 import { useRuntimeStore } from '@/stores/runtimeStore';
 import { WorkflowExecutor, NodeExecutionResult, ExecutionCallbacks } from '@/lib/workflowExecutor';
-import { generateId, sanitizeJsonForExport } from '@/lib/utils';
+import { generateId, sanitizeJsonForExport, cn } from '@/lib/utils';
 import { WorkflowDefinition, NodeStatus, LogEntry, WorkflowStatus } from '@/types';
 
 export default function FlowForgeApp() {
@@ -156,7 +156,7 @@ export default function FlowForgeApp() {
     try {
       const outputs = await executor.execute(inputParams, variables);
       
-      stopRun('success' as WorkflowStatus);
+      stopRun('success' as 'success' | 'error');
       addLog({
         level: 'info',
         message: 'Workflow completed successfully',
@@ -164,7 +164,7 @@ export default function FlowForgeApp() {
       });
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : String(error);
-      stopRun('error' as WorkflowStatus, errorMessage);
+      stopRun('error', errorMessage);
       addLog({
         level: 'error',
         message: `Workflow failed: ${errorMessage}`,
@@ -196,7 +196,7 @@ export default function FlowForgeApp() {
   const handleStop = useCallback(() => {
     if (executorRef.current) {
       executorRef.current.stop();
-      stopRun('error' as WorkflowStatus, 'User stopped execution');
+      stopRun('error', 'User stopped execution');
       setIsRunning(false);
       setIsPaused(false);
       executorRef.current = null;

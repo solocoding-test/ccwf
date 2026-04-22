@@ -5,7 +5,7 @@ import {
   ReactFlow,
   useNodesState,
   useEdgesState,
-  addEdge,
+  addEdge as xyflowAddEdge,
   useReactFlow,
   Background,
   Controls,
@@ -15,6 +15,7 @@ import {
   type Edge,
   type Node,
   Panel,
+  type OnConnect,
 } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 
@@ -38,7 +39,7 @@ export function FlowCanvas({ className }: FlowCanvasProps) {
   const addNode = useWorkflowStore((state) => state.addNode);
   const updateNode = useWorkflowStore((state) => state.updateNode);
   const deleteNode = useWorkflowStore((state) => state.deleteNode);
-  const addEdge = useWorkflowStore((state) => state.addEdge);
+  const addEdgeToStore = useWorkflowStore((state) => state.addEdge);
   const deleteEdge = useWorkflowStore((state) => state.deleteEdge);
 
   const nodeStatuses = useRuntimeStore((state) => state.nodeStatuses);
@@ -63,13 +64,18 @@ export function FlowCanvas({ className }: FlowCanvasProps) {
   const [nodes, setNodes, onNodesChange] = useNodesState(initialNodes);
   const [edges, setEdges, onEdgesChange] = useEdgesState(initialEdges);
 
-  const onConnect = useCallback(
+  const onConnect: OnConnect = useCallback(
     (params: Connection) => {
       if (params.source && params.target) {
-        addEdge(params.source, params.target, params.sourceHandle, params.targetHandle);
+        addEdgeToStore(
+          params.source, 
+          params.target, 
+          params.sourceHandle || undefined, 
+          params.targetHandle || undefined
+        );
       }
     },
-    [addEdge]
+    [addEdgeToStore]
   );
 
   const onDragOver = useCallback((event: React.DragEvent) => {
@@ -146,7 +152,6 @@ export function FlowCanvas({ className }: FlowCanvasProps) {
         onNodesChange={onNodesChange}
         onEdgesChange={onEdgesChange}
         onConnect={onConnect}
-        onConnectEnd={onConnect}
         onDrop={onDrop}
         onDragOver={onDragOver}
         onNodeClick={onNodeClick}

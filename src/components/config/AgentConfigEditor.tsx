@@ -98,12 +98,10 @@ export function AgentConfigEditor({ data, onChange }: AgentConfigEditorProps) {
           onChange={(e) => updateConfig({ taskPrompt: e.target.value })}
           className="w-full px-3 py-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent font-mono text-xs"
           rows={4}
-          placeholder="{{input.userQuestion}}
-
-Use the context to answer the user's question.
+placeholder="{'{input.userQuestion}'}&#10;&#10;Use the context to answer the user's question."
         />
         <p className="text-xs text-gray-500 mt-1">
-          Use {{variable}} for context interpolation.
+          Use {'{variable}'} for context interpolation.
         </p>
       </div>
 

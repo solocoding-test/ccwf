@@ -15,12 +15,13 @@ const modelLabels: Record<string, string> = {
 
 export function AgentNode({ data, ...props }: NodeProps) {
   const config = data.config as AgentNodeConfig;
+  const label = typeof data.label === 'string' ? data.label : 'Agent';
 
   return (
     <BaseNode
       {...props}
       icon={<Bot className="w-5 h-5" />}
-      label={data.label || 'Agent'}
+      label={label}
       hasInput={true}
       hasOutput={true}
       inputPortType="any"

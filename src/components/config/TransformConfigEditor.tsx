@@ -81,8 +81,7 @@ export function TransformConfigEditor({ data, onChange }: TransformConfigEditorP
             onChange={(e) => updateConfig({ template: e.target.value })}
             className="w-full px-3 py-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent font-mono text-xs"
             rows={4}
-            placeholder="The result is: {{output.value}}
-Available variables: {{input}}, {{nodeId.output}}
+placeholder="The result is: {'{output.value}'}&#10;Available variables: {'{input}'}, {'{nodeId.output}'}"
           />
         </div>
       )}
@@ -148,10 +147,10 @@ Available variables: {{input}}, {{nodeId.output}}
                 value={config.arrayExpression || ''}
                 onChange={(e) => updateConfig({ arrayExpression: e.target.value })}
                 className="w-full px-3 py-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent font-mono"
-                placeholder="{{item}} > 0"
+placeholder="{'{item}'} > 0"
               />
               <p className="text-xs text-gray-500 mt-1">
-                Use {{item}} to reference array element.
+                Use {'{item}'} to reference array element.
               </p>
             </div>
           )}

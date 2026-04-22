@@ -68,7 +68,7 @@ export interface ConditionBranch {
   id: string;
   label: string;
   expression?: string;
-  useLLM: boolean;
+  useLLM?: boolean;
   llmPrompt?: string;
 }
 
@@ -95,7 +95,7 @@ export interface LoopNodeConfig {
 }
 
 export interface NodeData {
-  label: string;
+  label?: string;
   type: NodeType;
   config: InputNodeConfig | OutputNodeConfig | AgentNodeConfig | ConditionNodeConfig | TransformNodeConfig | LoopNodeConfig;
   status?: NodeStatus;
@@ -149,6 +149,7 @@ export interface WorkflowRuntimeState {
   logs: LogEntry[];
   startTime?: number;
   endTime?: number;
+  errorMessage?: string;
   totalTokenUsage: {
     input: number;
     output: number;

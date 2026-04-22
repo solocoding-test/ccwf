@@ -1,8 +1,8 @@
 'use client';
 
 import React from 'react';
-import { Plus, Trash2, PlusCircle, MinusCircle } from 'lucide-react';
-import { InputType, { NodeData, InputNodeConfig, InputType as InputTypeEnum } from '@/types';
+import { Plus, Trash2 } from 'lucide-react';
+import { InputType, NodeData, InputNodeConfig } from '@/types';
 import { cn } from '@/lib/utils';
 
 interface InputConfigEditorProps {
@@ -10,7 +10,7 @@ interface InputConfigEditorProps {
   onChange: (data: NodeData) => void;
 }
 
-const inputTypeOptions: { value: InputTypeEnum; label: string }[] = [
+const inputTypeOptions: { value: InputType; label: string }[] = [
   { value: 'text', label: 'Text' },
   { value: 'number', label: 'Number' },
   { value: 'file', label: 'File' },
@@ -34,7 +34,7 @@ export function InputConfigEditor({ data, onChange }: InputConfigEditorProps) {
     const newParam = {
       key: `param_${Date.now()}`,
       label: 'New Parameter',
-      type: 'text' as InputTypeEnum,
+      type: 'text' as InputType,
       required: false,
     };
     updateConfig({
@@ -48,7 +48,7 @@ export function InputConfigEditor({ data, onChange }: InputConfigEditorProps) {
     updateConfig({ parameters: newParams });
   };
 
-  const updateParameter = (index: number, updates: Partial<typeof newParams[0]>) => {
+  const updateParameter = (index: number, updates: Partial<InputNodeConfig['parameters'][0]>) => {
     const newParams = [...(config.parameters || [])];
     newParams[index] = { ...newParams[index], ...updates };
     updateConfig({ parameters: newParams });
@@ -121,15 +121,14 @@ export function InputConfigEditor({ data, onChange }: InputConfigEditorProps) {
                 <label className="block text-xs text-gray-500">Type</label>
                 <select
                   value={param.type}
-                  onChange={(e) =>
-                    updateParameter(index, { type: e.target.value as InputTypeEnum })}
+                  onChange={(e) => updateParameter(index, { type: e.target.value as InputType })}
                   className="w-full px-2 py-1.5 text-xs border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-blue-500"
                 >
                   {inputTypeOptions.map((option) => (
                     <option key={option.value} value={option.value}>
                       {option.label}
                     </option>
-                  )}
+                  ))}
                 </select>
               </div>
 
@@ -138,13 +137,10 @@ export function InputConfigEditor({ data, onChange }: InputConfigEditorProps) {
                 <input
                   type="text"
                   value={param.defaultValue ?? ''}
-                  onChange={(e) =>
-                    updateParameter(index, {
-                      defaultValue: param.type === 'number'
-                        ? Number(e.target.value)
-                        : e.target.value,
-                    })
-                  }
+                  onChange={(e) => {
+                    const value = param.type === 'number' ? Number(e.target.value) : e.target.value;
+                    updateParameter(index, { defaultValue: value });
+                  }}
                   className="w-full px-2 py-1.5 text-xs border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-blue-500"
                   placeholder={param.type === 'number' ? '0' : 'default'}
                 />
@@ -156,9 +152,7 @@ export function InputConfigEditor({ data, onChange }: InputConfigEditorProps) {
                 <input
                   type="checkbox"
                   checked={param.required}
-                  onChange={(e) =>
-                    updateParameter(index, { required: e.target.checked })
-                  }
+                  onChange={(e) => updateParameter(index, { required: e.target.checked })}
                   className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
                 />
                 Required
@@ -173,11 +167,10 @@ export function InputConfigEditor({ data, onChange }: InputConfigEditorProps) {
                 <input
                   type="text"
                   value={param.options?.join(', ') || ''}
-                  onChange={(e) =>
-                    updateParameter(index, {
-                      options: e.target.value.split(',').map(s => s.trim()).filter(Boolean),
-                    })
-                  }
+                  onChange={(e) => {
+                    const options = e.target.value.split(',').map(s => s.trim()).filter(Boolean);
+                    updateParameter(index, { options });
+                  }}
                   className="w-full px-2 py-1.5 text-xs border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-blue-500"
                   placeholder="option1, option2, option3"
                 />

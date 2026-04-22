@@ -73,10 +73,10 @@ export function OutputConfigEditor({ data, onChange }: OutputConfigEditorProps) 
             onChange={(e) => updateConfig({ template: e.target.value })}
             className="w-full px-3 py-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent font-mono"
             rows={4}
-            placeholder="{{node1.output}} - {{node2.output}}"
+placeholder="{'{node1.output}'} - {'{node2.output}'}"
           />
           <p className="text-xs text-gray-500 mt-1">
-            Use {{nodeId.output}} to reference node outputs
+            Use {'{nodeId.output}'} to reference node outputs
           </p>
         </div>
       )}

@@ -13,16 +13,18 @@ import {
   Loader2 
 } from 'lucide-react';
 
-interface BaseNodeProps extends NodeProps {
+interface BaseNodeProps {
   children: React.ReactNode;
   icon?: React.ReactNode;
-  label: string;
+  label?: string;
   hasInput?: boolean;
   hasOutput?: boolean;
   inputPortType?: PortType;
   outputPortType?: PortType;
   multiInput?: boolean;
   multiOutput?: boolean;
+  id: string;
+  selected?: boolean;
 }
 
 const statusIcons: Record<NodeStatus, React.ReactNode> = {

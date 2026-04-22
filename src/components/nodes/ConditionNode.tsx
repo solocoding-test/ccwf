@@ -5,16 +5,18 @@ import type { NodeProps } from '@xyflow/react';
 import { BaseNode } from './BaseNode';
 import { GitBranch, BrainCircuit } from 'lucide-react';
 import { ConditionNodeConfig } from '@/types';
+import { cn } from '@/lib/utils';
 
 export function ConditionNode({ data, ...props }: NodeProps) {
   const config = data.config as ConditionNodeConfig;
   const branchCount = config.branches?.length || 0;
+  const label = typeof data.label === 'string' ? data.label : 'Condition';
 
   return (
     <BaseNode
       {...props}
       icon={<GitBranch className="w-5 h-5" />}
-      label={data.label || 'Condition'}
+      label={label}
       hasInput={true}
       hasOutput={true}
       inputPortType="any"

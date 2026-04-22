@@ -186,7 +186,7 @@ export async function listWorkspaceFiles(
   try {
     const files: string[] = [];
     
-    async function scanDir(dir: string, base: string = '') {
+    const scanDir = async (dir: string, base: string = '') => {
       const entries = await fs.readdir(dir, { withFileTypes: true });
       
       for (const entry of entries) {
@@ -198,7 +198,7 @@ export async function listWorkspaceFiles(
           files.push(relativePath);
         }
       }
-    }
+    };
     
     await scanDir(workspacePath);
     

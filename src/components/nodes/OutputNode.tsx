@@ -24,12 +24,13 @@ const formatLabels: Record<OutputFormat, string> = {
 
 export function OutputNode({ data, ...props }: NodeProps) {
   const config = data.config as OutputNodeConfig;
+  const label = typeof data.label === 'string' ? data.label : 'Output';
 
   return (
     <BaseNode
       {...props}
       icon={<ArrowLeftFromLine className="w-5 h-5" />}
-      label={data.label || 'Output'}
+      label={label}
       hasInput={true}
       hasOutput={false}
       inputPortType="any"

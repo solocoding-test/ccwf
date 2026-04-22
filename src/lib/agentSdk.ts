@@ -115,21 +115,29 @@ export async function executeAgent(
           }
 
           if (message.type === 'assistant' && message.message?.content) {
-            for (const block of message.message.content) {
-              if ('text' in block && block.text) {
-                finalText += block.text;
-                callbacks?.onText?.(block.text);
-              }
-              if ('name' in block && block.name) {
-                callbacks?.onToolCall?.(block.name, block.input);
+            const content = message.message.content as unknown[];
+            for (const block of content) {
+              if (block && typeof block === 'object') {
+                const blockObj = block as Record<string, unknown>;
+                if ('text' in blockObj && typeof blockObj.text === 'string') {
+                  finalText += blockObj.text;
+                  callbacks?.onText?.(blockObj.text);
+                }
+                if ('name' in blockObj && typeof blockObj.name === 'string') {
+                  callbacks?.onToolCall?.(blockObj.name, blockObj.input);
+                }
               }
             }
           }
 
           if (message.type === 'user' && message.message?.content) {
-            for (const block of message.message.content) {
-              if ('name' in block && block.name) {
-                callbacks?.onToolResult?.(block.name, block.content);
+            const content = message.message.content as unknown[];
+            for (const block of content) {
+              if (block && typeof block === 'object') {
+                const blockObj = block as Record<string, unknown>;
+                if ('name' in blockObj && typeof blockObj.name === 'string') {
+                  callbacks?.onToolResult?.(blockObj.name, blockObj.content);
+                }
               }
             }
           }

@@ -18,12 +18,13 @@ const modeLabels: Record<LoopMode, string> = {
 
 export function LoopNode({ data, ...props }: NodeProps) {
   const config = data.config as LoopNodeConfig;
+  const label = typeof data.label === 'string' ? data.label : 'Loop';
 
   return (
     <BaseNode
       {...props}
       icon={<Repeat className="w-5 h-5" />}
-      label={data.label || 'Loop'}
+      label={label}
       hasInput={true}
       hasOutput={true}
       inputPortType="any"
@@ -52,7 +53,7 @@ export function LoopNode({ data, ...props }: NodeProps) {
 
         <div className="flex items-center gap-1 mt-1 text-xs text-blue-600">
           <span className="px-1.5 py-0.5 rounded bg-blue-50 border border-blue-200">
-            {{iteration.index}} available
+            {'{iteration.index}'} available
           </span>
         </div>
       </div>

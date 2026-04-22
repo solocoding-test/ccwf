@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { X, Play, Type, Hash, FileUp, List } from 'lucide-react';
 import { NodeData, InputNodeConfig, InputType } from '@/types';
+import { cn } from '@/lib/utils';
 
 interface InputModalProps {
   isOpen: boolean;

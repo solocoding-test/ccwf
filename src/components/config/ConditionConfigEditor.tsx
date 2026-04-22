@@ -135,10 +135,10 @@ export function ConditionConfigEditor({ data, onChange }: ConditionConfigEditorP
                     value={branch.expression || ''}
                     onChange={(e) => updateBranch(index, { expression: e.target.value })}
                     className="w-full px-2 py-1.5 text-xs border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-blue-500 font-mono"
-                    placeholder='{{input.value}} == "yes"'
+placeholder="{'{input.value}'} == 'yes'"
                   />
                   <p className="text-xs text-gray-500 mt-1">
-                    Format: {`{{variable}} operator value`}
+Format: {'{variable}'} operator value
                   </p>
                 </div>
               )}
